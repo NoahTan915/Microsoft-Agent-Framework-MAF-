@@ -1,0 +1,60 @@
+name: Python - Validate Release
+
+on:
+  release:
+    types: [published]
+  pull_request:
+    branches: ["main", "feature*"]
+    paths:
+      - "python/.github/release-*.json"
+      - "python/pyproject.toml"
+      - "python/packages/*/pyproject.toml"
+      - "python/scripts/prepare_release.py"
+      - "python/scripts/tests/test_prepare_release.py"
+      - "python/scripts/dependencies/**"
+      - ".github/workflows/python-release.yml"
+
+# A maintainer publishes the GitHub release and tag; PyPI publication happens outside
+# GitHub. This workflow only validates and must never write releases or obtain
+# publishing credentials.
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request' || startsWith(github.event.release.tag_name, 'python-')
+    name: Validate Python release manifest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A release must validate the exact tagged commit, never current main.
+          ref: ${{ github.event_name == 'release' && format('refs/tags/{0}', github.event.release.tag_name) || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version-file: "python/pyproject.toml"
+          enable-cache: true
+      - name: Test release tooling
+        run: >-
+          uv run --no-project --python 3.12 --with packaging==26.3 --with rich --with pytest==9.1.1
+          python -m pytest -c /dev/null -p no:cacheprovider
+          scripts/tests/test_prepare_release.py scripts/dependencies/tests/test_dependency_bounds_release.py -q
+      - name: Check reviewed batch in PR
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: >-
+          uv run --no-project --python 3.12 --with packaging==26.3 --with rich
+          python -m scripts.prepare_release --check --ci --base-ref "$BASE_SHA"
+      - name: Check published tag contract
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: >-
+          uv run --no-project --python 3.12 --with packaging==26.3 --with rich
+          python -m scripts.prepare_release --check --tag "$RELEASE_TAG"

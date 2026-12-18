@@ -1,0 +1,2 @@
+agent-framework-foundry
+agent-framework-foundry-hosting-responses>=1.0.0rc1

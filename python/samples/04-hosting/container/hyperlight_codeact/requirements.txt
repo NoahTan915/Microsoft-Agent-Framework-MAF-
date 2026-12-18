@@ -1,0 +1,5 @@
+agent-framework-foundry
+agent-framework-foundry-hosting-responses
+agent-framework-hyperlight
+azure-identity
+python-dotenv

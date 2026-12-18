@@ -1,0 +1,15 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+.azure
+.agent_configs
+.git
+venv
+.pytest_cache
+.ruff_cache
+.env
+.env.*
+!.env.example

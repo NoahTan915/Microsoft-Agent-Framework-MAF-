@@ -1,0 +1,7 @@
+.azure/
+.deploy-parameters.json
+.env
+.pytest_cache/
+.venv/
+/uv.lock
+**/__pycache__/

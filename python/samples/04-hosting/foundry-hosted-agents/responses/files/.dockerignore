@@ -1,0 +1,18 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+.env
+
+# Local-only client tooling and sample data; not needed inside the agent image.
+resources/
+.azure
+.agent_configs
+.git
+venv
+.pytest_cache
+.ruff_cache
+.env.*
+!.env.example

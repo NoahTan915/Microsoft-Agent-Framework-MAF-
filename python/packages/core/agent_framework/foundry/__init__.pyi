@@ -1,0 +1,123 @@
+# Copyright (c) Microsoft. All rights reserved.
+
+# Type stubs for the agent_framework.foundry lazy-loading namespace.
+# Install the relevant packages for full type support.
+
+from agent_framework_anthropic import AnthropicFoundryClient, RawAnthropicFoundryClient
+from agent_framework_azure_contentunderstanding import (
+    AnalysisSection,
+    ContentUnderstandingContextProvider,
+    DocumentStatus,
+    FileSearchBackend,
+    FileSearchConfig,
+)
+from agent_framework_foundry import (
+    FOUNDRY_HOSTED_AGENT_SESSION_ID_KEY,
+    FoundryAgent,
+    FoundryAgentOptions,
+    FoundryChatClient,
+    FoundryChatOptions,
+    FoundryEmbeddingClient,
+    FoundryEmbeddingOptions,
+    FoundryEmbeddingSettings,
+    FoundryEvals,
+    FoundryMemoryProvider,
+    FoundryToolbox,
+    GeneratedEvaluatorRef,
+    RawFoundryAgent,
+    RawFoundryAgentChatClient,
+    RawFoundryChatClient,
+    RawFoundryEmbeddingClient,
+    evaluate_foundry_target,
+    evaluate_traces,
+    to_prompt_agent,
+)
+from agent_framework_foundry_hosting import (
+    DEFAULT_OAUTH_CONSENT_ORIGINS,
+    AgentSessionConflictError,
+    AgentSessionStoreProvider,
+    CheckpointStoreProvider,
+    ContextScopedStoreProvider,
+    FoundryAgentSessionStore,
+    FoundryCheckpointStore,
+    FoundryRequestScope,
+    InvalidHostedRequest,
+    ParsedHostedAgentRequest,
+    StoreProvider,
+    WorkflowSource,
+    WorkflowTurn,
+)
+from agent_framework_foundry_hosting_a2a import (
+    A2AHostServer,
+    A2AWorkflowHostServer,
+)
+from agent_framework_foundry_hosting_invocations import (
+    INVOCATIONS_ALLOWED_REQUEST_FIELDS,
+    InvocationsHostServer,
+    InvocationsWorkflowHostServer,
+)
+from agent_framework_foundry_hosting_responses import (
+    RESPONSES_ALLOWED_REQUEST_FIELDS,
+    ResponsesHostServer,
+    ResponsesRequest,
+    ResponsesWorkflowHostServer,
+)
+from agent_framework_foundry_local import (
+    FoundryLocalChatOptions,
+    FoundryLocalClient,
+    FoundryLocalSettings,
+)
+
+__all__ = [
+    "DEFAULT_OAUTH_CONSENT_ORIGINS",
+    "FOUNDRY_HOSTED_AGENT_SESSION_ID_KEY",
+    "INVOCATIONS_ALLOWED_REQUEST_FIELDS",
+    "RESPONSES_ALLOWED_REQUEST_FIELDS",
+    "A2AHostServer",
+    "A2AWorkflowHostServer",
+    "AgentSessionConflictError",
+    "AgentSessionStoreProvider",
+    "AnalysisSection",
+    "AnthropicFoundryClient",
+    "CheckpointStoreProvider",
+    "ContentUnderstandingContextProvider",
+    "ContextScopedStoreProvider",
+    "DocumentStatus",
+    "FileSearchBackend",
+    "FileSearchConfig",
+    "FoundryAgent",
+    "FoundryAgentOptions",
+    "FoundryAgentSessionStore",
+    "FoundryChatClient",
+    "FoundryChatOptions",
+    "FoundryCheckpointStore",
+    "FoundryEmbeddingClient",
+    "FoundryEmbeddingOptions",
+    "FoundryEmbeddingSettings",
+    "FoundryEvals",
+    "FoundryLocalChatOptions",
+    "FoundryLocalClient",
+    "FoundryLocalSettings",
+    "FoundryMemoryProvider",
+    "FoundryRequestScope",
+    "FoundryToolbox",
+    "GeneratedEvaluatorRef",
+    "InvalidHostedRequest",
+    "InvocationsHostServer",
+    "InvocationsWorkflowHostServer",
+    "ParsedHostedAgentRequest",
+    "RawAnthropicFoundryClient",
+    "RawFoundryAgent",
+    "RawFoundryAgentChatClient",
+    "RawFoundryChatClient",
+    "RawFoundryEmbeddingClient",
+    "ResponsesHostServer",
+    "ResponsesRequest",
+    "ResponsesWorkflowHostServer",
+    "StoreProvider",
+    "WorkflowSource",
+    "WorkflowTurn",
+    "evaluate_foundry_target",
+    "evaluate_traces",
+    "to_prompt_agent",
+]

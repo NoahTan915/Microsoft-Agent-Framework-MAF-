@@ -1,0 +1,64 @@
+name: Label issues
+on:
+  issues:
+    types:
+      - reopened
+      - opened
+
+permissions: {}
+
+jobs:
+  # Plan labels without write access or an author-permission lookup.
+  plan_labels:
+    name: "Issue: plan labels"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      labels: ${{ steps.plan.outputs.labels }}
+    steps:
+      # Use the repository's label-planning helper.
+      - name: Checkout scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts/issue_labels.js
+          fetch-depth: 1
+          persist-credentials: false
+
+      # Plan triage and optional labels from the issue form or text.
+      - name: Plan labels
+        id: plan
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { planIssueLabels } = require('./.github/scripts/issue_labels.js');
+            const labels = await planIssueLabels({ context });
+            core.setOutput('labels', JSON.stringify(labels));
+
+  # Apply the planned labels. Issue titles are plain descriptions; the issue type comes from the template.
+  apply_labels:
+    name: "Issue: apply labels"
+    needs: plan_labels
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      # Load trusted repository scripts, not issue content.
+      - name: Checkout scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts/issue_labels.js
+          fetch-depth: 1
+          persist-credentials: false
+
+      # Add triage before optional labels so an optional-label failure does not undo it.
+      - name: Add labels
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          LABELS: ${{ needs.plan_labels.outputs.labels }}
+        with:
+          script: |
+            const { addIssueLabels } = require('./.github/scripts/issue_labels.js');
+            await addIssueLabels({ github, context, labels: process.env.LABELS });
+
